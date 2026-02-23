@@ -12,6 +12,7 @@ int main() {
     float pib1;
     float densidade1;
     float pibpercapta1;
+    float superPoder1;
 
     //variaveis carta 2
 
@@ -24,6 +25,11 @@ int main() {
     float pib2;
     float densidade2;
     float pibpercapta2;
+    float superPoder2;
+
+    // Declaração do resultado da comparação das cartas
+
+    int resultado; 
 
 
     //Entrada carta 1
@@ -55,6 +61,7 @@ int main() {
 
     densidade1 = (populacao1 / area1);
     pibpercapta1 = (pib1 / populacao1);
+    superPoder1 = populacao1 + area1 + pib1 + pibpercapta1 + (1.0 / densidade1) + turisticos1;
 
     //Entrada carta 2
 
@@ -85,6 +92,7 @@ int main() {
 
     densidade2 = (populacao2 / area2);
     pibpercapta2 = (pib2 / populacao2);
+    superPoder2 = populacao2 + area2 + pib2 + pibpercapta2 + (1.0 / densidade2) + turisticos2;
 
     //Saida carta 1
     printf("\nCarta 1:\n");
@@ -109,6 +117,12 @@ int main() {
     printf("Numero de Pontos Turisticos: %d\n", turisticos2);
     printf("Densidade Populacional(hab/km²): %.1f\n", densidade2);
     printf("Renda per capita: %.1f\n", pibpercapta2);
+
+    // Comparando as cartas 
+
+    resultado = superPoder1 > superPoder2;
+
+    printf("resultado: %u\n", resultado);
 
     return 0;
 }
